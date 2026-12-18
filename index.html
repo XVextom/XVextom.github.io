@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+const CONFIG = {
+  links: {
+    downloadVextom: "https://drive.usercontent.google.com/download?id=17ADJmJQHRPekv_7-4OBM11GAWkKSkLta&export=download&authuser=0&confirm=t&uuid=e3a9cae6-2174-47ef-86a3-03872aa75513&at=AHZVoINUexsoWlnOhqp5JzGiWbiZ%3A1797614856071",
+    discordServer: "https://discord.gg/yXmK2S3eZQ",
+    youtubeChannel: "https://youtu.be/wyjAQQzqLQA",
+    installationVideo: "https://youtu.be/JFc04qvxEB8",
+    vcRedist: "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+    dotnetDesktop9: "https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe",
+    dotnetDesktop10: "https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe",
+    webview2: "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
+  },
+  info: {
+    robloxVersion: "dd5930ab197f4590",
+    vextomVersion: "dd5930ab197f4590",
+    detectedStatus: "Not detected"
+  }
+};
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vextom Macro</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:#f4f4f5;font-family:Manrope,system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 24px;border-radius:12px;border:1px solid #ffffff1f;background:#111113;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.wide{width:min(300px,100%)}
+.hero{position:relative;text-align:center;padding:130px 20px 150px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:70px 70px;-webkit-mask-image:radial-gradient(70% 70% at 50% 0,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 0,#000,transparent)}
+.hero>*{position:relative;z-index:1}
+h1{white-space:nowrap;font-size:clamp(30px,10vw,96px);line-height:1.05;letter-spacing:-.045em;font-weight:800;background:linear-gradient(#fff 35%,#77777f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:10px}
+p{color:#a1a1aa}
+.hero p{max-width:520px;margin:18px auto 34px;font-size:18px}
+.actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+.video{max-width:900px;padding-bottom:100px}
+.title{text-align:center;font-size:clamp(28px,5vw,40px);margin-bottom:28px}
+.req{max-width:900px;padding-bottom:100px}
+.box{border:1px solid #ffffff17;border-radius:20px;background:#09090b}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:20px;padding:24px}
+.row+.row{border-top:1px solid #ffffff14}
+.row h3{flex:1;min-width:180px;font-size:16px}
+.val{color:#a1a1aa;font-weight:600;font-size:15px}
+.upper{text-transform:uppercase}
+.icon{display:flex;padding:11px;border:1px solid #ffffff1f;border-radius:12px;background:#141416}
+.icon svg{width:20px;height:20px}
+.row .btn svg{width:17px;height:17px}
+.player{aspect-ratio:16/9;border:1px solid #ffffff17;border-radius:20px;background:#09090b;overflow:hidden}
+.player iframe,.player video{width:100%;height:100%;border:0;display:block}
+.important-item{display:flex;align-items:center;gap:18px;padding:20px 24px}
+.important-item+.important-item{border-top:1px solid #ffffff14}
+.important-item p{color:#e4e4e7;font-size:15px;font-weight:600}
+</style>
+</head>
+<body id="top">
+<section class="hero" id="download">
+  <h1>Vextom Macro</h1>
+  <p>PvP Macro for Blox Fruits</p>
+  <div class="actions">
+    <a class="btn wide" data-link="downloadVextom" href="#" target="_blank" rel="noopener noreferrer">Download Vextom</a>
+    <a class="btn wide" data-link="discordServer" href="https://discord.gg/yXmK2S3eZQ">Discord Server</a>
+    <a class="btn wide" data-link="youtubeChannel" href="https://www.youtube.com/@demorgan-bloody">Youtube Channel</a>
+  </div>
+</section>
+<section class="wrap video">
+  <h2 class="title">Installation Instructions</h2>
+  <div class="player" id="videoPlayer"></div>
+</section>
+<section class="wrap req">
+  <h2 class="title">Requirements</h2>
+  <div class="box">
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zM9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+      <h3>Microsoft Visual C++ Redistributable</h3>
+      <a class="btn" data-link="vcRedist" href="https://aka.ms/vs/17/release/vc_redist.x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+    </div>
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18"/></svg></span>
+      <h3>.NET Desktop Runtime 9.0</h3>
+      <a class="btn" data-link="dotnetDesktop9" href="https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+    </div>
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18"/></svg></span>
+      <h3>.NET Desktop Runtime 10.0</h3>
+      <a class="btn" data-link="dotnetDesktop10" href="https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+    </div>
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>
+      <h3>Microsoft Edge WebView2 Runtime</h3>
+      <a class="btn" data-link="webview2" href="https://go.microsoft.com/fwlink/p/?LinkId=2124703"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+    </div>
+  </div>
+</section>
+<section class="wrap req">
+  <h2 class="title">Important</h2>
+  <div class="box">
+    <div class="important-item">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <p>You must disable your antivirus to install this</p>
+    </div>
+    <div class="important-item">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <p>You wont get banned for this</p>
+    </div>
+    <div class="important-item">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <p>This is not a virus</p>
+    </div>
+  </div>
+</section>
+<section class="wrap req">
+  <h2 class="title">Information</h2>
+  <div class="box">
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+      <h3>Roblox Version</h3>
+      <span class="val upper" data-info="robloxVersion"></span>
+    </div>
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+      <h3>Vextom Version</h3>
+      <span class="val upper" data-info="vextomVersion"></span>
+    </div>
+    <div class="row">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4zM9 12l2 2 4-4"/></svg></span>
+      <h3>Detected Status</h3>
+      <span class="val" data-info="detectedStatus"></span>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll("[data-link]").forEach((el) => {
+  const key = el.getAttribute("data-link");
+  if (CONFIG.links[key]) {
+    el.href = CONFIG.links[key];
+  }
+});
+document.querySelectorAll("[data-info]").forEach((el) => {
+  const key = el.getAttribute("data-info");
+  if (CONFIG.info[key] !== undefined) {
+    el.textContent = CONFIG.info[key];
+  }
+});
+const videoUrl = (CONFIG.links.installationVideo || "").trim();
+if (videoUrl) {
+  const player = document.getElementById("videoPlayer");
+  const ytMatch = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (ytMatch) {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    player.appendChild(iframe);
+  } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)) {
+    const video = document.createElement("video");
+    video.src = videoUrl;
+    video.controls = true;
+    player.appendChild(video);
+  } else {
+    const iframe = document.createElement("iframe");
+    iframe.src = videoUrl;
+    iframe.allowFullscreen = true;
+    player.appendChild(iframe);
+  }
+}
+</script>
+</body>
+</html>
