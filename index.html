@@ -14,8 +14,8 @@ const CONFIG = {
     webview2: "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
   },
   info: {
-    vextomWorkNewRoblox: "Yes",
-    detectedStatus: "Not detected"
+    vextomWorkNewRoblox: "Work",
+    detectedStatus: "Undetected"
   }
 };
 </script>
@@ -54,6 +54,11 @@ p{color:#a1a1aa}
 .row .btn svg{width:17px;height:17px}
 .player{aspect-ratio:16/9;border:1px solid #ffffff17;border-radius:20px;background:#09090b;overflow:hidden}
 .player iframe,.player video{width:100%;height:100%;border:0;display:block}
+.steps{list-style:none;counter-reset:step}
+.step{display:flex;align-items:center;gap:18px;padding:20px 24px;counter-increment:step}
+.step+.step{border-top:1px solid #ffffff14}
+.step::before{content:counter(step);display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border:1px solid #ffffff1f;border-radius:12px;background:#141416;font-weight:800;font-size:15px;color:#f4f4f5}
+.step span{color:#e4e4e7;font-size:15px;font-weight:600}
 .important-item{display:flex;align-items:center;gap:18px;padding:20px 24px}
 .important-item+.important-item{border-top:1px solid #ffffff14}
 .important-item p{color:#e4e4e7;font-size:15px;font-weight:600}
@@ -70,8 +75,20 @@ p{color:#a1a1aa}
   </div>
 </section>
 <section class="wrap video">
-  <h2 class="title">Installation Instructions</h2>
+  <h2 class="title">Installation Guide Video</h2>
   <div class="player" id="videoPlayer"></div>
+</section>
+<section class="wrap req">
+  <h2 class="title">Installation Guide Written</h2>
+  <ol class="box steps">
+    <li class="step"><span>Disable your antivirus completely</span></li>
+    <li class="step"><span>Download all in the requirements</span></li>
+    <li class="step"><span>Download the vextom app</span></li>
+    <li class="step"><span>Open vextom app</span></li>
+    <li class="step"><span>Set up the macro</span></li>
+    <li class="step"><span>Open blox fruit</span></li>
+    <li class="step"><span>Click the inject button</span></li>
+  </ol>
 </section>
 <section class="wrap req">
   <h2 class="title">Requirements</h2>
@@ -83,35 +100,18 @@ p{color:#a1a1aa}
     </div>
     <div class="row">
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18"/></svg></span>
-      <h3>.NET Desktop Runtime 9.0</h3>
-      <a class="btn" data-link="dotnetDesktop9" href="https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+      <h3>.NET Desktop Runtime 10.0</h3>
+      <a class="btn" data-link="dotnetDesktop10" href="https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
     </div>
     <div class="row">
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18"/></svg></span>
-      <h3>.NET Desktop Runtime 10.0</h3>
-      <a class="btn" data-link="dotnetDesktop10" href="https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+      <h3>.NET Desktop Runtime 9.0</h3>
+      <a class="btn" data-link="dotnetDesktop9" href="https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
     </div>
     <div class="row">
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>
       <h3>Microsoft Edge WebView2 Runtime</h3>
       <a class="btn" data-link="webview2" href="https://go.microsoft.com/fwlink/p/?LinkId=2124703"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
-    </div>
-  </div>
-</section>
-<section class="wrap req">
-  <h2 class="title">Important</h2>
-  <div class="box">
-    <div class="important-item">
-      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      <p>You must disable your antivirus to install this</p>
-    </div>
-    <div class="important-item">
-      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      <p>You wont get banned for this</p>
-    </div>
-    <div class="important-item">
-      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      <p>This is not a virus</p>
     </div>
   </div>
 </section>
