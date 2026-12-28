@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+['log','info','warn','error','debug','trace'].forEach(m => console[m] = () => {});
+addEventListener('error', e => e.preventDefault(), true);
+addEventListener('unhandledrejection', e => e.preventDefault());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vextom</title>
+<meta name="claude:search" content="Black and white website for Vextom with a top bar, Discord and YouTube buttons, and tabs for Macro, Strap, Script, Guide, Packets and Status. Script statuses, runtime downloads and a video guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#050505;--fg:#c4c4c4;--muted:#7a7a7a;--line:rgba(255,255,255,.1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{min-height:100%}
+body{position:relative;min-height:100vh;background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg.grid{position:absolute;bottom:auto;height:560px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 75% 100% at 50% 0,#000 20%,transparent);mask-image:radial-gradient(ellipse 75% 100% at 50% 0,#000 20%,transparent)}
+.glow{background:radial-gradient(ellipse 70% 45% at 50% -5%,rgba(255,255,255,.14),transparent 70%)}
+.noise{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg grid"></div>
+<div class="bg glow"></div>
+<div class="bg noise"></div>
+
+<style>
+header{position:sticky;top:16px;z-index:10;margin:16px 20px 0;padding:10px 12px 10px 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:rgba(10,10,10,.72);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+.logo{justify-self:start;font-family:Unbounded,sans-serif;font-weight:900;font-size:20px;letter-spacing:-.02em;color:var(--fg);text-decoration:none;background:linear-gradient(100deg,#c4c4c4 40%,#555 50%,#c4c4c4 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+nav{position:relative;display:flex;gap:2px;padding:7px;border:1px solid var(--line);border-radius:999px;background:#1c1c1c;max-width:100%;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.pill{position:absolute;top:0;left:0;width:0;height:0;background:var(--fg);border-radius:999px;transition:transform .45s cubic-bezier(.3,1.3,.4,1),width .45s cubic-bezier(.3,1.3,.4,1)}
+.tab{position:relative;z-index:1;flex:none;border:0;background:none;color:var(--muted);font:700 13px Manrope,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:color .25s}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:#000}
+.socials{justify-self:end;display:flex;gap:8px}
+.btn{display:flex;align-items:center;gap:9px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--fg);text-decoration:none;font-weight:700;font-size:13px;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn i{font-size:16px}
+.btn:hover{background:var(--fg);color:#000;transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,.07)}
+.btn:focus-visible,.tab:focus-visible,.logo:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+@media (max-width:1100px){header{grid-template-columns:1fr auto;border-radius:28px;padding:12px 12px 12px 20px}nav{grid-column:1/-1;grid-row:2;justify-self:center}}
+@media (max-width:560px){header{margin:10px 10px 0;top:10px}.socials .btn{width:42px;padding:0;justify-content:center}.socials .btn span{display:none}.tab{padding:9px 4px}nav{justify-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);border-radius:26px}}
+</style>
+<header>
+  <a class="logo" href="#macro">Vextom</a>
+  <nav role="tablist" aria-label="Sections">
+    <span class="pill"></span>
+    <button class="tab" role="tab" aria-selected="true" data-tab="macro">Macro</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="strap">Strap</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="script">Script</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="guide">Guide</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="packets">Packets</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="status">Status</button>
+  </nav>
+  <div class="socials">
+    <a class="btn" href="https://discord.com/invite/yXmK2S3eZQ" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i><span>Discord</span></a>
+    <a class="btn" href="https://www.youtube.com/@demorgan-bloody" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a>
+  </div>
+</header>
+
+<style>
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px;text-align:center}
+.view{width:100%;max-width:1100px}
+.view.in{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(44px,12vw,170px);line-height:1;letter-spacing:-.04em;text-transform:uppercase;background:linear-gradient(180deg,#c4c4c4 30%,#2a2a2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.echo{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(44px,12vw,170px);line-height:.55;height:.5em;overflow:hidden;letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2)}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;font-weight:500}
+.soon b{width:7px;height:7px;border-radius:50%;background:var(--fg);animation:pulse 1.8s ease-in-out infinite}
+.view.has h1{font-size:clamp(36px,7vw,80px)}
+.view.has .echo,.view.has .soon,.panel{display:none}
+.panel.on{display:block}
+.list{display:grid;gap:10px;max-width:640px;margin:36px auto 0;text-align:left}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 24px;border:1px solid var(--line);border-radius:22px;background:rgba(10,10,10,.72);color:var(--fg);text-decoration:none;font-weight:700;font-size:15px}
+.state{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:500}
+.state b{width:8px;height:8px;border-radius:50%;background:var(--fg);box-shadow:0 0 10px var(--fg)}
+a.row{transition:background .25s,color .25s,transform .25s}
+a.row:hover{background:var(--fg);color:#000;transform:translateY(-2px)}
+a.row:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.video{position:relative;max-width:860px;margin:36px auto 0;aspect-ratio:16/9;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video>i{font-size:48px}
+.box{display:flex;align-items:center;gap:24px;width:fit-content;max-width:100%;min-height:72px;margin:36px auto 0;padding:14px 14px 14px 24px;border:1px solid var(--line);border-radius:22px;background:rgba(10,10,10,.72)}
+.code{min-width:0;overflow-wrap:anywhere;text-align:left;font:700 16px Manrope,sans-serif;color:var(--fg)}
+.copy{flex:none;background:none;cursor:pointer;font-family:inherit}
+.download{display:inline-flex;width:auto;margin-top:36px;height:52px;padding:0 28px;font-size:15px;justify-content:center}
+.features{max-width:760px;margin-top:20px}
+.heading{margin:12px 0 28px;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,4vw,38px);line-height:1.2;text-transform:uppercase;color:var(--fg)}
+.seg{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:14px;background:#151515}
+.seg button,.plain{border:0;border-radius:10px;padding:8px 14px;background:none;color:var(--fg);font:500 13px Manrope,sans-serif;cursor:pointer;transition:background .2s}
+.seg button[aria-pressed="true"]{background:#3a3a3a;font-weight:700}
+.plain{background:#1c1c1c;padding:10px 24px}
+.plain:hover{background:#3a3a3a}
+.switch{position:relative;width:46px;height:26px;border:0;border-radius:999px;background:#262626;cursor:pointer;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--fg);transition:transform .2s}
+.switch[aria-checked="true"]{background:#5a5a5a}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.seg button:focus-visible,.plain:focus-visible,.switch:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+body.compact main{padding:6px 20px 14px}
+body.compact h1{display:none}
+body.compact .download{margin-top:0;height:60px;padding:0 48px;font-size:17px}
+body.compact .features{margin-top:44px;gap:6px}
+body.compact .features .row{padding:6px 8px 6px 18px;min-height:44px;border-radius:14px;font-size:13px}
+body.compact .seg{padding:3px}
+body.compact .seg button,body.compact .plain{padding:5px 12px}
+body.compact footer{padding:10px 4px}
+.btn.download{position:relative;overflow:hidden;border:0;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-weight:800;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 0 32px rgba(255,255,255,.35)}
+.btn.download::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+.btn.download:hover{background:#fff;color:#000;transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 6px rgba(255,255,255,.16),0 0 48px rgba(255,255,255,.55)}
+@keyframes sweep{0%,40%{left:-60%}80%,100%{left:130%}}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(10px)}}
+@keyframes pulse{50%{opacity:.2;box-shadow:0 0 0 6px rgba(255,255,255,.12)}}
+</style>
+<main>
+  <section class="view in" role="tabpanel">
+    <h1 id="title">Macro</h1>
+    <div class="echo" id="echo" aria-hidden="true">Macro</div>
+    <div class="soon"><b></b>Coming soon</div>
+    <div class="panel" data-panel="macro">
+      <h2 class="heading">Blox Fruits Macro</h2>
+      <a class="btn download" href="#macro" data-source="https://raw.githubusercontent.com/XVextom/X/X/Macro"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Vextom Macro</span></a>
+      <div class="list features">
+        <div class="row"><span>Spam Buttons</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Spam Buttons"></button></div>
+        <div class="row"><span>Boosts</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Boosts"></button></div>
+        <div class="row"><span>Soru Skill</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Soru Skill"></button></div>
+        <div class="row"><span>Auto Combo</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Auto Combo"></button></div>
+        <div class="row"><span>Executor</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Executor"></button></div>
+      </div>
+    </div>
+    <div class="panel" data-panel="strap">
+      <h2 class="heading">Roblox Launcher</h2>
+      <a class="btn download" href="#strap" data-source="https://raw.githubusercontent.com/XVextom/X/X/Strap"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Vextom Strap</span></a>
+      <div class="list features">
+        <div class="row"><span>Render</span><div class="seg" role="group" aria-label="Render"><button type="button" aria-pressed="true">Default</button><button type="button" aria-pressed="false">Direct 11</button><button type="button" aria-pressed="false">Vulkan</button><button type="button" aria-pressed="false">OpenGL</button></div></div>
+        <div class="row"><span>Smoothing</span><div class="seg" role="group" aria-label="Smoothing"><button type="button" aria-pressed="true">Default</button><button type="button" aria-pressed="false">1X</button><button type="button" aria-pressed="false">2X</button><button type="button" aria-pressed="false">4X</button><button type="button" aria-pressed="false">8X</button></div></div>
+        <div class="row"><span>Textures</span><div class="seg" role="group" aria-label="Textures"><button type="button" aria-pressed="true">Default</button><button type="button" aria-pressed="false">Lowest</button><button type="button" aria-pressed="false">Low</button><button type="button" aria-pressed="false">Medium</button><button type="button" aria-pressed="false">High</button></div></div>
+        <div class="row"><span>Run as administrator</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Run as administrator"></button></div>
+        <div class="row"><span>Display Quality</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Display Quality"></button></div>
+        <div class="row"><span>Gray Sky</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Gray Sky"></button></div>
+        <div class="row"><span>Font</span><button class="plain" type="button">Custom Font</button></div>
+      </div>
+    </div>
+    <div class="panel" data-panel="script">
+      <div class="box">
+        <code class="code" id="code">loadstring(game:HttpGet("https://raw.githubusercontent.com/XVextom/X/X/Script"))()</code>
+        <button class="btn copy" id="copy" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+      </div>
+    </div>
+    <div class="panel" data-panel="status">
+      <div class="list">
+      <div class="row"><span>Macro</span><span class="state"><b></b>Worked, Undetected</span></div>
+      <div class="row"><span>Strap</span><span class="state"><b></b>Worked, Undetected</span></div>
+      <div class="row"><span>Script</span><span class="state"><b></b>Worked, Undetected</span></div>
+      </div>
+    </div>
+    <div class="panel" data-panel="packets">
+      <div class="list">
+      <a class="row" href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener noreferrer"><span>Microsoft Visual C++</span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+      <a class="row" href="https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe" target="_blank" rel="noopener noreferrer"><span>Net Desktop Runtime</span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+      <a class="row" href="https://go.microsoft.com/fwlink/p/?LinkId=2124703" target="_blank" rel="noopener noreferrer"><span>Microsoft Edge WebView</span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="panel" data-panel="guide">
+      <div class="video" id="video"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin:0 20px;padding:20px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+</style>
+<footer>
+  <span>Vextom</span>
+  <span>© 2027</span>
+</footer>
+
+<script>
+const tabs = [...document.querySelectorAll('.tab')];
+const pill = document.querySelector('.pill');
+const view = document.querySelector('.view');
+const title = document.getElementById('title');
+const echo = document.getElementById('echo');
+
+const VIDEO_URL = 'https://youtu.be/fyOR1tdXQGo';
+const panels = [...document.querySelectorAll('.panel')];
+const video = document.getElementById('video');
+
+const videoId = (VIDEO_URL.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
+
+const showVideo = on => {
+  if (!on) {
+    video.innerHTML = '';
+  } else if (videoId) {
+    video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}" title="Guide" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  } else {
+    video.innerHTML = `<i class="fa-brands fa-youtube" aria-hidden="true"></i><a class="btn" href="${VIDEO_URL}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>`;
+  }
+};
+
+const copy = document.getElementById('copy');
+const code = document.getElementById('code');
+let copyTimer;
+
+const fallbackCopy = text => {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.style.userSelect = area.style.webkitUserSelect = 'text';
+  document.body.appendChild(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  area.remove();
+  return ok;
+};
+
+copy.addEventListener('click', async () => {
+  const text = code.textContent;
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    ok = fallbackCopy(text);
+  }
+  if (!ok) return;
+  copy.querySelector('span').textContent = 'Copied';
+  copy.querySelector('i').className = 'fa-solid fa-check';
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {
+    copy.querySelector('span').textContent = 'Copy';
+    copy.querySelector('i').className = 'fa-regular fa-copy';
+  }, 1500);
+});
+
+document.querySelectorAll('.seg').forEach(group => group.addEventListener('click', e => {
+  const picked = e.target.closest('button');
+  if (picked) group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === picked));
+}));
+
+document.querySelectorAll('.switch').forEach(s => s.addEventListener('click', () => {
+  s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true');
+}));
+
+document.querySelectorAll('.download').forEach(button => {
+  button.addEventListener('click', async e => {
+    e.preventDefault();
+    const page = window.open('', '_blank');
+    if (page) page.opener = null;
+    try {
+      const response = await fetch(button.dataset.source, { cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const link = (await response.text()).match(/https?:\/\/[^\s"'<>]+/);
+      if (!link) throw new Error();
+      (page || window).location.assign(link[0]);
+    } catch {
+      if (page) page.close();
+    }
+  });
+});
+
+const movePill = tab => {
+  pill.style.width = tab.offsetWidth + 'px';
+  pill.style.height = tab.offsetHeight + 'px';
+  pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+};
+
+const select = name => {
+  const tab = tabs.find(t => t.dataset.tab === name) || tabs[0];
+  tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+  movePill(tab);
+  title.textContent = echo.textContent = tab.textContent;
+  const key = tab.dataset.tab;
+  panels.forEach(p => p.classList.toggle('on', p.dataset.panel === key));
+  view.classList.toggle('has', panels.some(p => p.dataset.panel === key));
+  showVideo(key === 'guide');
+  document.body.classList.toggle('compact', key === 'strap' || key === 'macro');
+  view.classList.remove('in');
+  void view.offsetWidth;
+  view.classList.add('in');
+};
+
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  history.replaceState(null, '', '#' + tab.dataset.tab);
+  select(tab.dataset.tab);
+}));
+
+addEventListener('hashchange', () => select(location.hash.slice(1)));
+addEventListener('resize', () => movePill(document.querySelector('.tab[aria-selected="true"]')));
+select(location.hash.slice(1));
+document.fonts.ready.then(() => movePill(document.querySelector('.tab[aria-selected="true"]')));
+</script>
+</body>
+</html>
